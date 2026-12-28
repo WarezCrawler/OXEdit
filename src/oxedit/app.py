@@ -551,6 +551,12 @@ class MainWindow(HelpTabMixin, MissionsTabMixin, FundingTabMixin, WorldTabMixin,
         self.s_name = QLineEdit()
         self.s_name.editingFinished.connect(lambda: self._set_soldier("name", self.s_name.text()))
         form.addRow("Name", self.s_name)
+        self.s_type = QComboBox()
+        self.s_type.setToolTip("Soldier type from the game rules and mods. It sets the stat limits. "
+                               "Stats, rank and armor stay the same when you change it.")
+        self.s_type.currentIndexChanged.connect(
+            lambda i: self._set_soldier("type", self.s_type.itemData(i)) if i >= 0 else None)
+        form.addRow("Type", self.s_type)
         self.s_rank = QComboBox()
         self.s_rank.currentIndexChanged.connect(lambda i: self._set_soldier("rank", i) if i >= 0 else None)
         form.addRow("Rank", self.s_rank)
@@ -892,8 +898,8 @@ class MainWindow(HelpTabMixin, MissionsTabMixin, FundingTabMixin, WorldTabMixin,
         self._sol_entries = self._soldier_entries()
         self.sol_list.blockSignals(True)
         self.sol_list.clear()
-        lim = self.rs.stat_limits()
         for b, s in self._sol_entries:
+            lim = self.rs.stat_limits(s.get("type", "STR_SOLDIER"))
             it = QListWidgetItem(str(s.get("name")))
             it.setIcon(QIcon(pixmap(self.gfx.rank_icon(int(s.get("rank", 0) or 0)))))
             if ops.stat_warnings(s, lim):
@@ -908,6 +914,11 @@ class MainWindow(HelpTabMixin, MissionsTabMixin, FundingTabMixin, WorldTabMixin,
         for r, n in enumerate(RANK_NAMES):
             self.s_rank.addItem(QIcon(pixmap(self.gfx.rank_icon(r))), n)
         self.s_rank.blockSignals(False)
+        self.s_type.blockSignals(True)
+        self.s_type.clear()
+        for t in self.rs.rules["soldiers"]:
+            self.s_type.addItem(self.tr(t), t)
+        self.s_type.blockSignals(False)
         self.s_armor.blockSignals(True)
         self.s_armor.clear()
         for a in sorted(self.rs.rules["armors"], key=self.tr):
@@ -943,6 +954,10 @@ class MainWindow(HelpTabMixin, MissionsTabMixin, FundingTabMixin, WorldTabMixin,
         try:
             self.s_name.setText(str(s.get("name", "")))
             self.s_rank.setCurrentIndex(int(s.get("rank", 0) or 0))
+            stype = s.get("type", "STR_SOLDIER")
+            if self.s_type.findData(stype) < 0:           # type of a missing mod
+                self.s_type.addItem(self.tr(stype), stype)
+            self.s_type.setCurrentIndex(self.s_type.findData(stype))
             i = self.s_armor.findData(s.get("armor"))
             if i < 0:
                 self.s_armor.addItem(str(s.get("armor")), s.get("armor"))
@@ -1036,6 +1051,8 @@ class MainWindow(HelpTabMixin, MissionsTabMixin, FundingTabMixin, WorldTabMixin,
             self._mark_wound(it, s)
             it.setIcon(QIcon(pixmap(self.gfx.rank_icon(int(s.get("rank", 0) or 0)))))
             self._refresh_soldier_view(s)
+        elif key == "type":                       # other stat limits
+            self.populate_soldier_list_keep()
 
     def _set_stat(self, stat, value):
         s = self.current_soldier()
