@@ -299,6 +299,47 @@ def test_help_matches_readme():
     assert "href='tab:World'" in page and "href='tab:Missions'" in page
 
 
+def test_oxce_rules():
+    """OXCE rule entries and tags (Mod::loadRule and loadHelper in Mod.cpp)."""
+    import tempfile
+    from oxedit.rules import Ruleset, _load_yaml, _merge
+    rs = Ruleset("xcom1", Path("."))
+
+    def mod(text):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "mod.rul"
+            f.write_text(text, encoding="utf-8")
+            _merge(rs, _load_yaml(f), Path(tmp))
+    mod("""
+soldiers:
+  - {type: S, statCaps: {tu: 80, health: 60}}
+items:
+  - {type: A, weight: 1, categories: [x, y], costs: {p: 1, q: 2}}
+  - {type: B, weight: 2}
+""")
+    mod("""
+parent: &parent {type: P, weight: 9, size: 3}
+soldiers:
+  - {update: S, statCaps: {tu: 90, health: 0}}
+items:
+  - {update: A, weight: 5, categories: !add [z], costs: !add {r: 3}}
+  - {override: B, weight: 7}
+  - {new: C, refNode: *parent, size: 4}
+  - {new: B, weight: 100}
+  - {update: MISSING, weight: 1}
+  - {ignore: A, weight: 100}
+""")
+    items = rs.rules["items"]
+    assert items["A"] == {"type": "A", "weight": 5, "categories": ["x", "y", "z"], "costs": {"p": 1, "q": 2, "r": 3}}
+    assert items["B"]["weight"] == 7
+    assert items["C"] == {"type": "C", "weight": 9, "size": 4}
+    assert "MISSING" not in items
+    assert rs.rules["soldiers"]["S"]["statCaps"] == {"tu": 90, "health": 60}
+    mod("items: [{type: A, categories: !remove [x], costs: !remove [p, q]}, {type: B, categories: !info []}, {delete: C}]")
+    assert items["A"]["categories"] == ["y", "z"] and items["A"]["costs"] == {"r": 3}
+    assert items["B"]["categories"] == [] and "C" not in items
+
+
 def test_wounds():
     from oxedit import ops
     s = {"recovery": 7}
