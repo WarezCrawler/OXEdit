@@ -250,7 +250,7 @@ Generated folders, not part of the repository: `.venv/` (Python environment), `b
    ```powershell
    .\build_exe.bat
    ```
-   This installs PyInstaller if needed and writes `dist\OXEdit.exe` (about 27 MB, includes Python and Qt; `OXEdit.spec` leaves out the Qt and Pillow parts the editor does not use). Close any running `OXEdit.exe` first, or Windows will not let it be replaced.
+   This installs PyInstaller if needed and writes `dist\OXEdit.exe` (about 34 MB, includes Python and Qt; `OXEdit.spec` leaves out the Qt and Pillow parts the editor does not use). Close any running `OXEdit.exe` first, or Windows will not let it be replaced.
 
 Tested with Python 3.13, PySide6 6.12, ruamel.yaml 0.19, Pillow 13 and PyInstaller 6.22.
 

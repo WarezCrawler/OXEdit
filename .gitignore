@@ -6,7 +6,6 @@ __pycache__/
 # Build output
 build/
 dist/
-*.spec
 
 # Game data, mods and personal saves (not redistributable / private)
 Game/
