@@ -193,6 +193,7 @@ The test save cannot replace `Test.sav`, because the suite expects active resear
 | 5 | Topics that need an item are listed as available | 109 topics are listed for the test save; 106 of them need an item that the base does not have. Starting one gives a warning, marking one as researched does not. | `available_topics()` in `ops.py`, `_unlock_research()` in `app.py` |
 | 6 | A recruit has no OXCE fields (`nationality`, `lookVariant`, `stuns`, `mana`) | Effect in the game not tested | `new_soldier()` in `baseops.py` |
 | 7 | Displaying a craft without a `weapons` key adds `weapons: []` | Opening and saving adds this key, although no unsaved mark appears | `_show_weapons()` in `app.py` |
+| 8 | Script tags of OXCE mods (`tags:` on a soldier or other object in the save) are not shown | They stay in the save. Tags on a rule, such as `RuleSoldier`, are mod settings and are never in a save. | no code yet |
 
 ## License
 

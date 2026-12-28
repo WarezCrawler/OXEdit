@@ -14,7 +14,7 @@ The editor has ten tabs: **World, Soldiers, Base, Stores, Crafts, Research, Fund
 ### Soldiers
 
 - The soldier and their equipment slots, cut from the game's inventory screen and zoomed in.
-- Name, rank (with the game's rank icons), armor, sex, look, missions, kills, days wounded, psi training.
+- Name, type (the soldier types of the game and its mods, which set the stat limits), rank (with the game's rank icons), armor, sex, look, missions, kills, days wounded, psi training.
 - Hover over a stat to see how the game uses it (TU, stamina, bravery, reactions, psi strength and so on).
 - Wounded soldiers are marked in red in the list with their sick-bay days; **Heal all wounded soldiers** clears them, and in a battle save also closes soldiers' fatal wounds and restores their health.
 - **Stats** in two modes: *Capped* (within the rule limits, with recruit range and cap shown) or *Free* (no limits; out-of-range values in red).

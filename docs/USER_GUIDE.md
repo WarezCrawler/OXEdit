@@ -54,6 +54,9 @@ On **World**, change **Funds ($)**. To raise your monthly income instead, change
 
 If you want believable results, open **Natural growth** instead. It simulates missions or months of psi training with the formulas of the game. It changes only the soldier that is shown.
 
+### Change the type of a soldier
+Some mods add soldier types, for example a Super Soldier. On **Soldiers**, select the soldier and choose the **Type**. The type sets the stat limits. Stats, rank and armor stay the same, so check the values if the new type has lower limits.
+
 ### Copy stats or equipment between soldiers
 1. Select the soldier to copy from.
 2. Click **Copy stats** or **Copy loadout**.
